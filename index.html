@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アクセント道場｜ST国試対策 日本語アクセント学習アプリ</title>
+  <style>
+    /* =====================================================================
+       ベースデザイン・カラーシステム（外部フォント・CDN不要）
+       ===================================================================== */
+    :root {
+      --bg: #F4F7FB;            /* 背景 */
+      --card: #FFFFFF;          /* カード白 */
+      --primary: #1F4E78;       /* メインカラー：濃紺 */
+      --accent: #2E75B6;        /* アクセントカラー：青 */
+      --accent-soft: #EBF3FA;   /* 淡い青背景 */
+      --high: #D9534F;          /* 高い拍（●）：赤 */
+      --low: #4A90D9;           /* 低い拍（○）：青 */
+      --border: #D8E2EC;        /* 枠線 */
+      --text: #1E293B;          /* 本文 */
+      --muted: #64748B;         /* 補助文字 */
+      --ok-bg: #ECFDF5;
+      --ok-text: #065F46;
+      --ok-border: #A7F3D0;
+      --warn-bg: #FFFBEB;
+      --warn-text: #92400E;
+      --warn-border: #FDE68A;
+      --tail: #D97706;
+      --flat: #0D9488;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(31, 78, 120, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ヘッダー */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #FFFFFF;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(31, 78, 120, 0.2);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      font-size: 0.86rem;
+      color: #E2EEF8;
+      margin-top: 4px;
+    }
+
+    /* メインコンテナ */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+    }
+
+    /* 上部タブ（4タブ） */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #E2EAF2;
+      padding: 6px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 12px 6px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(31, 78, 120, 0.14);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* 共通カード */
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+
+    /* コントロールバー */
+    .controls-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      padding: 9px 15px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* トグルスイッチ */
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid #C6DCF0;
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      display: inline-block;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #94A3B8;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    /* 解説バナー */
+    .hint-banner {
+      background: var(--accent-soft);
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    /* 単語カードグリッド */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .word-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .word-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .word-title .particle {
+      color: var(--accent);
+      font-size: 1.3rem;
+      margin-left: 2px;
+    }
+
+    .word-kana {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .type-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-head { background: var(--high); }
+    .badge-mid  { background: var(--accent); }
+    .badge-tail { background: var(--tail); }
+    .badge-flat { background: var(--flat); }
+
+    /* SVGピッチ図ボックス */
+    .svg-box {
+      background: #F9FBFD;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 8px 8px;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .mora-node circle {
+      transition: stroke 0.12s ease, stroke-width 0.12s ease;
+    }
+
+    .mora-node.playing circle {
+      stroke: #F59E0B;
+      stroke-width: 4;
+    }
+
+    .pattern-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    .dot-high { color: var(--high); }
+    .dot-low  { color: var(--low); }
+
+    .core-desc {
+      background: #F4F7FB;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    /* 音声ステータス・ボタン */
+    .audio-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .mode-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .mode-real {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .mode-synth {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 124px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-play {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-play:hover {
+      background: var(--accent);
+    }
+
+    .btn-ojad {
+      background: #FFFFFF;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-ojad:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* 九州方言話者向け解説ボックス */
+    .kyushu-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 5px solid #D97706;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .kyushu-box h3 {
+      color: var(--warn-text);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .kyushu-box ul {
+      padding-left: 20px;
+      font-size: 0.88rem;
+      color: #78350F;
+    }
+
+    .kyushu-box li {
+      margin-bottom: 5px;
+    }
+
+    /* 任意単語・ピッチ確認タブ */
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .word-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .word-input:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    .dict-result {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0 14px;
+      font-size: 0.9rem;
+    }
+
+    .dict-found {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-left: 5px solid #059669;
+      color: var(--ok-text);
+    }
+
+    .dict-not-found {
+      background: var(--accent-soft);
+      border: 1px solid #C6DCF0;
+      border-left: 5px solid var(--accent);
+      color: var(--primary);
+    }
+
+    .dict-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .dict-entry-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .dict-entry-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #059669;
+      background: #FFFFFF;
+      color: var(--ok-text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dict-entry-btn.active {
+      background: #059669;
+      color: #FFFFFF;
+    }
+
+    .dict-note {
+      font-size: 0.84rem;
+      margin-top: 6px;
+      color: var(--text);
+    }
+
+    .preset-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .core-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .core-btn {
+      padding: 8px 13px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .core-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .rule-status-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .rule-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+
+    .note-box {
+      background: var(--accent-soft);
+      border: 1px solid #C6DCF0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: var(--primary);
+      margin-top: 12px;
+    }
+
+    /* 基礎資料タブ */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .guide-subcard {
+      background: #F9FBFD;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .guide-subcard h4 {
+      color: var(--primary);
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .guide-subcard p,
+    .guide-subcard li {
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    /* アコーディオン（口頭確認用ミニチェック） */
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      background: #F9FBFD;
+      color: var(--primary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .accordion-trigger:hover {
+      background: var(--accent-soft);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    /* クイズ画面 */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .score-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-pill {
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #C6DCF0;
+    }
+
+    .btn-reset {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quiz-question {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--primary);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .opt-btn {
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: #059669;
+      color: var(--ok-text);
+    }
+
+    .opt-btn.wrong {
+      background: #FFF1F2;
+      border-color: var(--high);
+      color: #9F1239;
+    }
+
+    .quiz-feedback {
+      display: none;
+      background: #F9FBFD;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .fb-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .btn-next {
+      display: none;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 音声ファイル設定テーブル */
+    .code-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      color: #334155;
+    }
+
+    .upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .upload-label:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .upload-input {
+      display: none;
+    }
+
+    .btn-mini-play {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 720px) {
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tab-btn {
+        font-size: 0.84rem;
+        padding: 10px 6px;
+      }
+      header h1 {
+        font-size: 1.25rem;
+      }
+      .panel-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>アクセント道場</h1>
+    <p>ST国家試験対策｜共通語（東京方言）アクセントの視覚・聴覚トレーニング</p>
+  </header>
+
+  <main class="container">
+    <!-- 4タブナビゲーション（基礎資料を先頭・初期表示に変更） -->
+    <nav class="tabs" aria-label="画面切り替え">
+      <button type="button" class="tab-btn active" data-tab="guide">基礎資料（解説）</button>
+      <button type="button" class="tab-btn" data-tab="compare">ペア比較・図解</button>
+      <button type="button" class="tab-btn" data-tab="custom">任意単語・ピッチ確認</button>
+      <button type="button" class="tab-btn" data-tab="quiz">クイズ・音声設定</button>
+    </nav>
+
+    <!-- ================================================================
+         タブ1：基礎資料（解説）【初期表示】
+         ================================================================ -->
+    <section id="panel-guide" class="tab-panel active">
+      <div class="controls-bar">
+        <div class="chip-group" id="groupButtons"></div>
+        <label class="toggle-label" for="particleToggle">
+          <span>助詞「が」を付ける</span>
+          <span class="switch">
+            <input type="checkbox" id="particleToggle" checked>
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="hint-banner" id="groupHint"></div>
+      <div class="cards-grid" id="cardsGrid"></div>
+
+      <div class="kyushu-box">
+        <h3>九州方言話者向けワンポイント解説</h3>
+        <ul>
+          <li><strong>自分の発音を基準にしない：</strong>九州方言では東京方言と高さが逆になったり、区別がない（無型）地域もあります。テスト中は耳の感覚を封印し、<strong>「●○のルールゲーム」</strong>として解くのが最も確実です。</li>
+          <li><strong>助詞「が」を付けて見分ける：</strong>「花」と「鼻」のように単独だと同じ「○●」になるペアは、必ず後ろに助詞「が」を付けて「下がる＝尾高型」「高いまま＝平板型」と判断します。</li>
+          <li><strong>実音＆OJADの活用：</strong>音声ファイルを割り当てていない状態では、正確な高低の「ピッチ音（高660Hz／低330Hz）」が鳴ります。本物の東京話者の声は「OJADで聞く」ボタンから確認できます。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         タブ2：任意単語・ピッチ確認【新設】
+         ================================================================ -->
+    <section id="panel-custom" class="tab-panel">
+      <div class="panel-card">
+        <h2 class="section-title">任意単語・ピッチ確認シミュレーター</h2>
+
+        <div class="input-row">
+          <input type="text" id="customWordInput" class="word-input" value="はしらない" placeholder="ひらがなを入力（例：としょかん）" aria-label="確認したいひらがな">
+          <label class="toggle-label" for="customParticleToggle">
+            <span>助詞「が」を付ける</span>
+            <span class="switch">
+              <input type="checkbox" id="customParticleToggle" checked>
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="preset-label">よくある練習語（ワンタップ入力）：</div>
+        <div class="chip-group" id="presetButtons" style="margin-bottom: 14px;"></div>
+
+        <div class="preset-label">アクセント核の位置を選択：</div>
+        <div class="core-selector" id="coreSelector"></div>
+
+        <div class="rule-status-list">
+          <span class="rule-pill">✓ 1拍目と2拍目は必ず異なる</span>
+          <span class="rule-pill">✓ 下がる場所（核）は1単語に1つだけ</span>
+          <span class="rule-pill" id="customTypePill">型：中高型</span>
+        </div>
+
+        <div class="svg-box" id="customSvgBox" style="margin-bottom: 14px;"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-play" id="customPlayBtn">▶ ピッチ音を再生</button>
+          <a id="customOjadLink" href="https://www.gavo.t.u-tokyo.ac.jp/ojad/search/index/word:%E3%81%AF%E3%81%97%E3%82%89%E3%81%AA%E3%81%84" target="_blank" rel="noopener noreferrer" class="btn btn-ojad">
+            🔗 OJADで正確なアクセントを調べる
+          </a>
+        </div>
+
+        <div class="note-box">
+          ※オフライン単一HTMLのため、辞書自動判定はできません。OJADで核の位置を確認してから設定すると、耳と目で再現できます。
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         タブ3：基礎資料（解説）【新設】
+         ================================================================ -->
+    <section id="panel-guide" class="tab-panel">
+      <div class="panel-card">
+        <h2 class="section-title">① そもそもアクセントとは？</h2>
+        <div class="guide-grid">
+          <div class="guide-subcard">
+            <h4>定義と英語との違い</h4>
+            <p>単語ごとの「音の高さ」の約束事です。共通語（東京方言）は<strong>高低アクセント（ピッチアクセント）</strong>で、英語のように「強さ（強弱）」ではなく「高さ（高低）」で意味を区別します。</p>
+          </div>
+          <div class="guide-subcard">
+            <h4>イントネーションとの違い</h4>
+            <p><strong>アクセント</strong>は「単語レベル」の高さ（例：雨 <span class="dot-high">●</span><span class="dot-low">○</span>／飴 <span class="dot-low">○</span><span class="dot-high">●</span>）。<strong>イントネーション</strong>は「文全体」の高さ（例：これは魚↘。／これは魚↗？）です。</p>
+          </div>
+          <div class="guide-subcard">
+            <h4>アクセント核（かく）</h4>
+            <p>音が高い拍（<span class="dot-high">●</span>）から低い拍（<span class="dot-low">○</span>）へガクッと下がる直前の「高い拍」です。音響学的には<strong>基本周波数（F0）が下降するポイント</strong>です。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2 class="section-title">② 絶対に覚えたい「共通語アクセントの3大ルール」</h2>
+        <div class="guide-grid">
+          <div class="guide-subcard">
+            <h4>ルール1：1拍目と2拍目は必ず違う</h4>
+            <p>スタートは「<span class="dot-high">●</span><span class="dot-low">○</span>…」か「<span class="dot-low">○</span><span class="dot-high">●</span>…」しかありません。「<span class="dot-high">●●</span>…」や「<span class="dot-low">○○</span>…」で始まる選択肢は即バツです。</p>
+          </div>
+          <div class="guide-subcard">
+            <h4>ルール2：核は1単語に1つだけ</h4>
+            <p>一度下がったら、同じ単語の中で二度と上がりません。「<span class="dot-low">○</span><span class="dot-high">●</span><span class="dot-low">○</span><span class="dot-high">●</span><span class="dot-low">○</span>」のように山が2つある形は誤りです。</p>
+          </div>
+          <div class="guide-subcard">
+            <h4>ルール3：名詞は n+1 種類、動詞・形容詞は2種類</h4>
+            <p>3拍の名詞なら <strong>3+1＝4種類</strong> の型があります。動詞と形容詞は<strong>「起伏型（核あり）」「平板型（核なし）」の2種類だけ</strong>です。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2 class="section-title">③ 名詞アクセントの4つの型（一覧表）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>型</th>
+                <th>核の位置</th>
+                <th>パターン図（3拍＋が）</th>
+                <th>代表例</th>
+                <th>覚え方のコツ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="type-badge badge-head">頭高型</span></td>
+                <td>1拍目</td>
+                <td><span class="dot-high">●</span><span class="dot-low">○○（○）</span></td>
+                <td>フジサン（富士山）●○○○</td>
+                <td>最初だけ高くて、すぐ下がる</td>
+              </tr>
+              <tr>
+                <td><span class="type-badge badge-mid">中高型</span></td>
+                <td>2拍目〜最後から2拍目</td>
+                <td><span class="dot-low">○</span><span class="dot-high">●</span><span class="dot-low">○（○）</span></td>
+                <td>イロガミ（色紙）○●○○</td>
+                <td>途中で山ができ、語末で下がる</td>
+              </tr>
+              <tr>
+                <td><span class="type-badge badge-tail">尾高型</span></td>
+                <td>最後の拍（n拍目）</td>
+                <td><span class="dot-low">○</span><span class="dot-high">●●</span><span class="dot-low">（○）</span></td>
+                <td>オトコ（男）○●●（○）</td>
+                <td>単独だと平板と同じ。<strong>助詞「が」で下がる</strong></td>
+              </tr>
+              <tr>
+                <td><span class="type-badge badge-flat">平板型</span></td>
+                <td>なし</td>
+                <td><span class="dot-low">○</span><span class="dot-high">●●（●）</span></td>
+                <td>シンブン（新聞）○●●●（●）</td>
+                <td>ずっと高いまま。<strong>助詞「が」も下がらない</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2 class="section-title">④ 問題を解く3つのコツ</h2>
+        <div class="guide-grid">
+          <div class="guide-subcard">
+            <h4>コツ1：助詞「が」で判定＆「平板化」</h4>
+            <p>「花（○●○）」は尾高型、「鼻（○●●）」は平板型。また、若い世代では「彼氏（本来 ●○○→○●●）」「図書館（本来 ○●○○→○●●●）」のように<strong>平板化</strong>が進んでいます。</p>
+          </div>
+          <div class="guide-subcard">
+            <h4>コツ2：5択問題はルール違反から消去</h4>
+            <p>「1拍目と2拍目が同じ」「山が2つある」選択肢をまず消去します。「はしらない（走らない）」は <strong>○●●○○</strong> が正答です。</p>
+          </div>
+          <div class="guide-subcard">
+            <h4>コツ3：複合名詞の例外「個人名＋肩書き」</h4>
+            <p>原則は結合で型が変化しますが、「原田さん（●○○○○）」「山田君（○●●●●）」など<strong>個人名＋さん／君／氏／監督</strong>は前部要素の型が維持されます。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2 class="section-title">⑤ 九州方言話者向けの割り切り方アドバイス</h2>
+        <div class="kyushu-box" style="margin:0;">
+          <ul>
+            <li><strong>自分の発音を封印する：</strong>外国語の記号ルールを学ぶ感覚で、「●○のパターン」として処理する方がテストでは圧倒的に有利です。</li>
+            <li><strong>無型アクセント地域の方：</strong>耳で高低を感じ取りにくいため、ルール消去法と「任意単語タブ」の視覚的な折れ線を頼りにしてください。</li>
+            <li><strong>頻出ペアに絞る：</strong>すべてを東京アクセントで話す必要はありません。国試に出る同音異義語と3大ルールだけに絞れば十分得点源になります。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2 class="section-title">⑥ 口頭確認用ミニチェック（タップして答えを表示）</h2>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger">
+            <span>Q1. 「1拍目と2拍目の高さは同じになることがある」◯か×か？</span>
+            <span>▼</span>
+          </button>
+          <div class="accordion-body">
+            <strong>答え：×（誤り）</strong><br>共通語（東京方言）では、1拍目と2拍目の高さは必ず異なります。
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger">
+            <span>Q2. 動詞と形容詞のアクセントは何種類あるか？</span>
+            <span>▼</span>
+          </button>
+          <div class="accordion-body">
+            <strong>答え：2種類</strong><br>名詞は「n+1種類」ありますが、動詞と形容詞は「起伏型（核あり）」と「平板型（核なし）」の2種類だけです。
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger">
+            <span>Q3. 「おんな（女）」は平板型か、尾高型か？</span>
+            <span>▼</span>
+          </button>
+          <div class="accordion-body">
+            <strong>答え：尾高型</strong><br>助詞「が」を付けると「おんな<strong>が</strong>（○●●○）」と助詞で音が下がります。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         タブ2：ペア比較・図解
+         ================================================================ -->
+    <section id="panel-compare" class="tab-panel">
+      <div class="controls-bar">
+        <div class="chip-group" id="groupButtons"></div>
+        <label class="toggle-label" for="particleToggle">
+          <span>助詞「が」を付ける</span>
+          <span class="switch">
+            <input type="checkbox" id="particleToggle" checked>
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="hint-banner" id="groupHint"></div>
+      <div class="cards-grid" id="cardsGrid"></div>
+
+      <div class="kyushu-box">
+        <h3>九州方言話者向けワンポイント解説</h3>
+        <ul>
+          <li><strong>自分の発音を基準にしない：</strong>九州方言では東京方言と高さが逆になったり、区別がない（無型）地域もあります。テスト中は耳の感覚を封印し、<strong>「●○のルールゲーム」</strong>として解くのが最も確実です。</li>
+          <li><strong>助詞「が」を付けて見分ける：</strong>「花」と「鼻」のように単独だと同じ「○●」になるペアは、必ず後ろに助詞「が」を付けて「下がる＝尾高型」「高いまま＝平板型」と判断します。</li>
+          <li><strong>実音＆OJADの活用：</strong>音声ファイルを割り当てていない状態では、正確な高低の「ピッチ音（高660Hz／低330Hz）」が鳴ります。本物の東京話者の声は「OJADで聞く」ボタンから確認できます。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         タブ3：任意単語・ピッチ確認【内蔵辞書＆正解自動表示】
+         ================================================================ -->
+    <section id="panel-custom" class="tab-panel">
+      <div class="panel-card">
+        <h2 class="section-title">任意単語・ピッチ確認（正解アクセント検索）</h2>
+
+        <div class="input-row">
+          <input type="text" id="customWordInput" class="word-input" value="はしらない" placeholder="ひらがなを入力（例：あめ、はな、としょかん）" aria-label="確認したいひらがな">
+          <button type="button" class="btn btn-play" id="customLookupBtn" style="flex:0 0 auto;min-width:130px;">🔍 調べる／反映</button>
+          <label class="toggle-label" for="customParticleToggle">
+            <span>助詞「が」を付ける</span>
+            <span class="switch">
+              <input type="checkbox" id="customParticleToggle" checked>
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <!-- 任意入力に関する目立つ注意書きボックス -->
+        <div class="kyushu-box" style="margin: 0 0 14px 0; padding: 12px 16px;">
+          <p style="font-size:0.88rem; color:#78350F; font-weight:700; line-height:1.6;">
+            ※ご注意：任意で入力した単語の正解アクセントは、このアプリ単体では自動判定できません（内蔵ミニ辞書に登録された代表語のみ対応）。正確な東京方言のアクセントは、下の『OJADで調べる』ボタン等の外部サイトで必ずご確認ください。
+          </p>
+        </div>
+
+        <div class="preset-label">よくある練習語（ワンタップで正解表示）：</div>
+        <div class="chip-group" id="presetButtons" style="margin-bottom: 10px;"></div>
+
+        <!-- 内蔵辞書の検索結果カード -->
+        <div id="dictResultBox"></div>
+
+        <div class="preset-label">アクセント核の位置を手動調整（聞き比べ用）：</div>
+        <div class="core-selector" id="coreSelector"></div>
+
+        <div class="rule-status-list">
+          <span class="rule-pill">✓ 1拍目と2拍目は必ず異なる</span>
+          <span class="rule-pill">✓ 下がる場所（核）は1単語に1つだけ</span>
+          <span class="rule-pill" id="customTypePill">型：中高型</span>
+        </div>
+
+        <div class="svg-box" id="customSvgBox" style="margin-bottom: 14px;"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-play" id="customPlayBtn">▶ ピッチ音を再生</button>
+          <a id="customOjadLink" href="https://www.gavo.t.u-tokyo.ac.jp/ojad/search/index/word:%E3%81%AF%E3%81%97%E3%82%89%E3%81%AA%E3%81%84" target="_blank" rel="noopener noreferrer" class="btn btn-ojad">
+            🔗 OJADで正確なアクセントを調べる
+          </a>
+        </div>
+
+        <div class="note-box">
+          内蔵辞書には国試頻出語・基本語 約60語を収録しています。未登録の単語は「OJADで調べる」ボタンから確認し、上の核ボタンで再現できます。
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         タブ4：クイズ・音声設定
+         ================================================================ -->
+    <section id="panel-quiz" class="tab-panel">
+      <div class="panel-card">
+        <div class="quiz-top">
+          <strong id="quizProgress" style="color: var(--primary);">問題 1</strong>
+          <div class="score-box">
+            <span class="score-pill">スコア：<span id="quizScore">0</span> / <span id="quizTotal">0</span></span>
+            <button type="button" class="btn-reset" id="quizResetBtn">リセット</button>
+          </div>
+        </div>
+
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div id="quizAudioWrap" style="margin-bottom: 14px;"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+
+        <div class="quiz-feedback" id="quizFeedback">
+          <div class="fb-title" id="fbTitle"></div>
+          <div id="fbSvg"></div>
+          <div id="fbText" style="font-size:0.9rem; margin-top:8px;"></div>
+        </div>
+
+        <button type="button" class="btn-next" id="nextQuizBtn">次の問題へ ▶</button>
+      </div>
+
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <h2 class="section-title" style="margin-bottom:4px; border:none; padding:0;">実音ファイル設定セクション</h2>
+            <p style="font-size:0.84rem; color:var(--muted);">
+              <span class="code-name">audio/</span> フォルダに推奨ファイル名で保存するか、下のボタンからMP3/WAV/M4Aを直接添付できます。
+            </p>
+          </div>
+          <a href="https://www.gavo.t.u-tokyo.ac.jp/ojad/" target="_blank" rel="noopener noreferrer" class="btn btn-ojad" style="flex:0 0 auto;">
+            🔗 OJADトップを開く
+          </a>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>単語</th>
+                <th>型</th>
+                <th>推奨ファイル名</th>
+                <th>状態</th>
+                <th>割り当て / テスト</th>
+              </tr>
+            </thead>
+            <tbody id="audioTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+
+      /* =====================================================================
+         1. データ定義（頻出7グループ・プリセット語・クイズ）
+         ===================================================================== */
+      var GROUPS = [
+        {
+          id: "ame",
+          label: "あめ",
+          hint: "「雨」は1拍目が高い頭高型、「飴」は下がらない平板型です。",
+          words: [
+            { id: "ame_head", kanji: "雨", kana: "あめ", type: "頭高型", badge: "badge-head", pattern: [1, 0], particle: 0, core: 0, desc: "核は1拍目「あ」。●○（○）で最初だけ高くなります。" },
+            { id: "ame_flat", kanji: "飴", kana: "あめ", type: "平板型", badge: "badge-flat", pattern: [0, 1], particle: 1, core: -1, desc: "核なし。○●（●）で助詞「が」まで高いまま続きます。" }
+          ]
+        },
+        {
+          id: "hana",
+          label: "はな",
+          hint: "単独では両方「○●」。助詞「が」を付けて「下がる＝花（尾高）」「高いまま＝鼻（平板）」で見分けます。",
+          words: [
+            { id: "hana_tail", kanji: "花", kana: "はな", type: "尾高型", badge: "badge-tail", pattern: [0, 1], particle: 0, core: 1, desc: "核は2拍目「な」。助詞「が」でガクッと下がる尾高型です。" },
+            { id: "hana_flat", kanji: "鼻", kana: "はな", type: "平板型", badge: "badge-flat", pattern: [0, 1], particle: 1, core: -1, desc: "核なし。助詞「が」も高いまま続く平板型です。" }
+          ]
+        },
+        {
+          id: "hashi",
+          label: "はし",
+          hint: "2拍で「頭高・尾高・平板」の3種類すべてがそろう定番トリオです。",
+          words: [
+            { id: "hashi_head", kanji: "箸", kana: "はし", type: "頭高型", badge: "badge-head", pattern: [1, 0], particle: 0, core: 0, desc: "核は1拍目「は」。●○（○）で最初が高い頭高型です。" },
+            { id: "hashi_tail", kanji: "橋", kana: "はし", type: "尾高型", badge: "badge-tail", pattern: [0, 1], particle: 0, core: 1, desc: "核は2拍目「し」。○●（○）で助詞で下がる尾高型です。" },
+            { id: "hashi_flat", kanji: "端", kana: "はし", type: "平板型", badge: "badge-flat", pattern: [0, 1], particle: 1, core: -1, desc: "核なし。○●（●）で助詞まで高い平板型です。" }
+          ]
+        },
+        {
+          id: "kumo",
+          label: "くも",
+          hint: "「雲」は頭高型 ●○(○)、「蜘蛛」は尾高型 ○●(○) です。",
+          words: [
+            { id: "kumo_head", kanji: "雲", kana: "くも", type: "頭高型", badge: "badge-head", pattern: [1, 0], particle: 0, core: 0, desc: "核は1拍目「く」。空の雲は頭高型です。" },
+            { id: "kumo_tail", kanji: "蜘蛛", kana: "くも", type: "尾高型", badge: "badge-tail", pattern: [0, 1], particle: 0, core: 1, desc: "核は2拍目「も」。虫の蜘蛛は尾高型です。" }
+          ]
+        },
+        {
+          id: "kaki",
+          label: "かき",
+          hint: "「牡蠣」は頭高型 ●○(○)、「柿」は平板型 ○●(●) です。",
+          words: [
+            { id: "kaki_head", kanji: "牡蠣", kana: "かき", type: "頭高型", badge: "badge-head", pattern: [1, 0], particle: 0, core: 0, desc: "核は1拍目「か」。海の牡蠣は頭高型です。" },
+            { id: "kaki_flat", kanji: "柿", kana: "かき", type: "平板型", badge: "badge-flat", pattern: [0, 1], particle: 1, core: -1, desc: "核なし。果物の柿は平板型です。" }
+          ]
+        },
+        {
+          id: "kami",
+          label: "かみ",
+          hint: "「神」は頭高型 ●○(○)、「紙」は尾高型 ○●(○) です。",
+          words: [
+            { id: "kami_head", kanji: "神", kana: "かみ", type: "頭高型", badge: "badge-head", pattern: [1, 0], particle: 0, core: 0, desc: "核は1拍目「か」。●○（○）の頭高型です。" },
+            { id: "kami_tail", kanji: "紙", kana: "かみ", type: "尾高型", badge: "badge-tail", pattern: [0, 1], particle: 0, core: 1, desc: "核は2拍目「み」。助詞で下がる尾高型です。" }
+          ]
+        },
+        {
+          id: "engi",
+          label: "えんぎ",
+          hint: "3拍の定番ペア。「演技」は頭高型 ●○○(○)、「縁起」は平板型 ○●●(●) です。",
+          words: [
+            { id: "engi_head", kanji: "演技", kana: "えんぎ", type: "頭高型", badge: "badge-head", pattern: [1, 0, 0], particle: 0, core: 0, desc: "核は1拍目「え」。●○○（○）の頭高型です。" },
+            { id: "engi_flat", kanji: "縁起", kana: "えんぎ", type: "平板型", badge: "badge-flat", pattern: [0, 1, 1], particle: 1, core: -1, desc: "核なし。○●●（●）の平板型です。" }
+          ]
+        }
+      ];
+
+      var QUIZZES = [
+        {
+          q: "共通語（東京方言）で「雨が」のアクセント型はどれか？",
+          options: ["頭高型 ●○○", "中高型 ○●○", "尾高型 ○●○", "平板型 ○●●"],
+          answer: 0,
+          targetWord: { moras: ["あ", "め"], pattern: [1, 0], core: 0, particle: true, pVal: 0 },
+          explain: "「雨」は1拍目が高い頭高型 ●○(○) です。「飴」が平板型 ○●(●) です。"
+        },
+        {
+          q: "共通語（東京方言）で「花が」のアクセント型はどれか？",
+          options: ["頭高型 ●○○", "尾高型 ○●○", "平板型 ○●●", "中高型 ○●○"],
+          answer: 1,
+          targetWord: { moras: ["は", "な"], pattern: [0, 1], core: 1, particle: true, pVal: 0 },
+          explain: "単独では「鼻」と同じ○●ですが、助詞「が」で下がるのが「花（尾高型）」です。"
+        },
+        {
+          q: "共通語（東京方言）で「箸が」のアクセント型はどれか？",
+          options: ["頭高型 ●○○", "尾高型 ○●○", "平板型 ○●●", "中高型 ○●○"],
+          answer: 0,
+          targetWord: { moras: ["は", "し"], pattern: [1, 0], core: 0, particle: true, pVal: 0 },
+          explain: "「箸」は頭高型 ●○(○)、「橋」は尾高型 ○●(○)、「端」は平板型 ○●(●) です。"
+        },
+        {
+          q: "共通語（東京方言）で「雲が」のアクセント型はどれか？",
+          options: ["頭高型 ●○○", "尾高型 ○●○", "平板型 ○●●", "中高型 ○●○"],
+          answer: 0,
+          targetWord: { moras: ["く", "も"], pattern: [1, 0], core: 0, particle: true, pVal: 0 },
+          explain: "空の「雲」は頭高型 ●○(○)、虫の「蜘蛛」は尾高型 ○●(○) です。"
+        },
+        {
+          q: "共通語（東京方言）で「演技が」のアクセント型はどれか？",
+          options: ["頭高型 ●○○○", "中高型 ○●○○", "尾高型 ○●●○", "平板型 ○●●●"],
+          answer: 0,
+          targetWord: { moras: ["え", "ん", "ぎ"], pattern: [1, 0, 0], core: 0, particle: true, pVal: 0 },
+          explain: "「演技」は1拍目が高い頭高型 ●○○(○) です。「縁起」が平板型 ○●●(●) です。"
+        }
+      ];
+
+      /* 任意単語タブのプリセット語（core: 0=平板, 1=頭高, 2〜=中高/尾高） */
+      var PRESETS = [
+        { word: "あめ" },
+        { word: "はな" },
+        { word: "はし" },
+        { word: "えんぎ" },
+        { word: "おとこ" },
+        { word: "はしらない" },
+        { word: "としょかん" },
+        { word: "たまねぎ" }
+      ];
+
+      /* 内蔵アクセント辞書（共通語・東京方言 / kernel: 0=平板, 1=頭高, 2..n=中高・尾高） */
+      var ACCENT_DICT = {
+        // 2モーラ
+        "あめ": [
+          { word: "雨", kernel: 1, note: "1拍目が高い頭高型 ●○(○)。" },
+          { word: "飴", kernel: 0, note: "助詞まで高いまま続く平板型 ○●(●)。" }
+        ],
+        "はな": [
+          { word: "花", kernel: 2, note: "単独は○●。助詞「が」で下がる尾高型 ○●(○)。" },
+          { word: "鼻", kernel: 0, note: "単独は○●。助詞「が」も高い平板型 ○●(●)。" }
+        ],
+        "はし": [
+          { word: "箸", kernel: 1, note: "1拍目が高い頭高型 ●○(○)。" },
+          { word: "橋", kernel: 2, note: "助詞「が」で下がる尾高型 ○●(○)。" },
+          { word: "端", kernel: 0, note: "助詞「が」まで高い平板型 ○●(●)。" }
+        ],
+        "くも": [
+          { word: "雲", kernel: 1, note: "空の雲は頭高型 ●○(○)。" },
+          { word: "蜘蛛", kernel: 2, note: "虫の蜘蛛は尾高型 ○●(○)。" }
+        ],
+        "かき": [
+          { word: "牡蠣", kernel: 1, note: "海の牡蠣は頭高型 ●○(○)。" },
+          { word: "柿", kernel: 0, note: "果物の柿は平板型 ○●(●)。" }
+        ],
+        "かみ": [
+          { word: "神", kernel: 1, note: "1拍目が高い頭高型 ●○(○)。" },
+          { word: "紙", kernel: 2, note: "助詞で下がる尾高型 ○●(○)。" }
+        ],
+        "さけ": [
+          { word: "酒", kernel: 0, note: "飲み物の酒は平板型 ○●(●)。" },
+          { word: "鮭", kernel: 1, note: "魚の鮭は頭高型 ●○(○)。" }
+        ],
+        "ふる": [
+          { word: "降る", kernel: 1, note: "雨が降るは起伏型（頭高）●○。" },
+          { word: "振る", kernel: 0, note: "手を振るは平板型 ○●。" }
+        ],
+        "きる": [
+          { word: "切る", kernel: 1, note: "紙を切るは起伏型（頭高）●○。" },
+          { word: "着る", kernel: 0, note: "服を着るは平板型 ○●。" }
+        ],
+        "つく": [
+          { word: "着く", kernel: 1, note: "駅に着くは起伏型（頭高）●○。" },
+          { word: "突く", kernel: 1, note: "起伏型（頭高）●○。" }
+        ],
+        "ねこ": [{ word: "猫", kernel: 1, note: "頭高型 ●○(○)。" }],
+        "いぬ": [{ word: "犬", kernel: 2, note: "尾高型 ○●(○)。" }],
+        "うみ": [{ word: "海", kernel: 1, note: "頭高型 ●○(○)。" }],
+        "やま": [{ word: "山", kernel: 2, note: "尾高型 ○●(○)。" }],
+        "かわ": [{ word: "川", kernel: 2, note: "尾高型 ○●(○)。" }],
+        "そら": [{ word: "空", kernel: 1, note: "頭高型 ●○(○)。" }],
+        "いま": [{ word: "今", kernel: 1, note: "頭高型 ●○(○)。" }],
+        "みる": [{ word: "見る", kernel: 1, note: "起伏型（頭高）●○。" }],
+        "たつ": [{ word: "立つ", kernel: 1, note: "起伏型（頭高）●○。" }],
+        "よむ": [{ word: "読む", kernel: 1, note: "起伏型（頭高）●○。" }],
+        // 3モーラ
+        "さくら": [{ word: "桜", kernel: 0, note: "平板型 ○●●(●)。助詞も下がりません。" }],
+        "くるま": [{ word: "車", kernel: 0, note: "平板型 ○●●(●)。" }],
+        "でんわ": [{ word: "電話", kernel: 0, note: "平板型 ○●●(●)。" }],
+        "おとこ": [{ word: "男", kernel: 3, note: "尾高型 ○●●(○)。助詞「が」で下がります。" }],
+        "おんな": [{ word: "女", kernel: 3, note: "尾高型 ○●●(○)。助詞「が」で下がります。" }],
+        "こころ": [{ word: "心", kernel: 2, note: "中高型 ○●○(○)。" }],
+        "あたま": [{ word: "頭", kernel: 3, note: "尾高型 ○●●(○)。" }],
+        "たまご": [{ word: "卵", kernel: 2, note: "中高型 ○●○(○)。" }],
+        "りんご": [{ word: "林檎", kernel: 0, note: "平板型 ○●●(●)。" }],
+        "みかん": [{ word: "蜜柑", kernel: 1, note: "頭高型 ●○○(○)。" }],
+        "ばなな": [{ word: "バナナ", kernel: 1, note: "頭高型 ●○○(○)。" }],
+        "えんぎ": [
+          { word: "演技", kernel: 1, note: "1拍目が高い頭高型 ●○○(○)。" },
+          { word: "縁起", kernel: 0, note: "平板型 ○●●(●)。" }
+        ],
+        "たべる": [{ word: "食べる", kernel: 2, note: "起伏型（中高）○●○。" }],
+        "あそぶ": [{ word: "遊ぶ", kernel: 0, note: "平板型 ○●●。" }],
+        "のぼる": [{ word: "登る", kernel: 0, note: "平板型 ○●●。" }],
+        "かえる": [
+          { word: "帰る", kernel: 1, note: "動詞の帰るは起伏型（頭高）●○○。" },
+          { word: "蛙", kernel: 0, note: "生き物の蛙は平板型 ○●●(●)。" }
+        ],
+        "はしる": [{ word: "走る", kernel: 2, note: "起伏型（中高）○●○。" }],
+        "たかい": [{ word: "高い", kernel: 2, note: "形容詞の起伏型 ○●○。" }],
+        "おおきい": [{ word: "大きい", kernel: 3, note: "形容詞の起伏型 ○●●○。" }],
+        "あかい": [{ word: "赤い", kernel: 0, note: "形容詞の平板型 ○●●。" }],
+        "しろい": [{ word: "白い", kernel: 2, note: "形容詞の起伏型 ○●○。" }],
+        "かるい": [{ word: "軽い", kernel: 0, note: "形容詞の平板型 ○●●。" }],
+        "おもい": [{ word: "重い", kernel: 0, note: "形容詞の平板型 ○●●。" }],
+        // 4モーラ以上
+        "ふじさん": [{ word: "富士山", kernel: 1, note: "頭高型 ●○○○(○)。" }],
+        "しんぶん": [{ word: "新聞", kernel: 0, note: "平板型 ○●●●(●)。" }],
+        "いろがみ": [{ word: "色紙", kernel: 2, note: "中高型 ○●○○(○)。" }],
+        "おとうと": [{ word: "弟", kernel: 3, note: "中高型 ○●●○(○) または尾高型。" }],
+        "いもうと": [{ word: "妹", kernel: 4, note: "尾高型 ○●●●(○)。" }],
+        "すいえい": [{ word: "水泳", kernel: 0, note: "平板型 ○●●●(●)。" }],
+        "がっこう": [{ word: "学校", kernel: 0, note: "平板型 ○●●●(●)。" }],
+        "としょかん": [{ word: "図書館", kernel: 2, note: "本来は中高型 ○●○○(○)。若い世代では平板化も。" }],
+        "かれし": [{ word: "彼氏", kernel: 1, note: "本来は頭高型 ●○○(○)。若い世代では平板化も。" }],
+        "びじん": [{ word: "美人", kernel: 1, note: "本来は頭高型 ●○○(○)。若い世代では平板化も。" }],
+        "はしらない": [{ word: "走らない", kernel: 3, note: "第22回午後37出題。中高型 ○●●○○。" }],
+        "せかいきろく": [{ word: "世界記録", kernel: 4, note: "複合名詞。後部要素1拍目が核（○●●●○○）。" }],
+        "たまねぎ": [{ word: "玉ねぎ", kernel: 3, note: "中高型 ○●●○(○)。" }],
+        "よていひょう": [{ word: "予定表", kernel: 0, note: "複合名詞の平板型 ○●●●●●(●)。" }],
+        "きょうどあい": [{ word: "郷土愛", kernel: 3, note: "複合名詞。前部要素最終拍が核（○●●○○）。" }],
+        "あさごはん": [{ word: "朝ごはん", kernel: 3, note: "複合名詞。後部要素の核を保持（○●●○○）。" }],
+        "ごはん": [{ word: "ご飯", kernel: 1, note: "頭高型 ●○○(○)。" }],
+        "せんせい": [{ word: "先生", kernel: 3, note: "中高型 ○●●○(○)。" }],
+        "がくせい": [{ word: "学生", kernel: 0, note: "平板型 ○●●●(●)。" }],
+        "こくし": [{ word: "国試", kernel: 1, note: "頭高型 ●○○(○)。" }],
+        "げんご": [{ word: "言語", kernel: 1, note: "頭高型 ●○○(○)。" }]
+      };
+
+      var audioCtx = null;
+      var currentAudio = null;
+      var timers = [];
+
+      function stopAllAudio() {
+        timers.forEach(function (id) { clearTimeout(id); });
+        timers = [];
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+          currentAudio = null;
+        }
+        document.querySelectorAll(".mora-node.playing").forEach(function (el) {
+          el.classList.remove("playing");
+        });
+      }
+
+      function highlightMoras(svgId, count, stepMs) {
+        for (var i = 0; i < count; i++) {
+          (function (idx) {
+            timers.push(setTimeout(function () {
+              document.querySelectorAll("#" + svgId + " .mora-node.playing").forEach(function (el) {
+                el.classList.remove("playing");
+              });
+              var node = document.getElementById(svgId + "-m-" + idx);
+              if (node) node.classList.add("playing");
+            }, idx * stepMs));
+          })(i);
+        }
+        timers.push(setTimeout(function () {
+          document.querySelectorAll("#" + svgId + " .mora-node.playing").forEach(function (el) {
+            el.classList.remove("playing");
+          });
+        }, count * stepMs + 100));
+      }
+
+      function playPitchTone(pitches, svgId) {
+        stopAllAudio();
+        try {
+          var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          var stepSec = 0.25;
+          var now = audioCtx.currentTime;
+          pitches.forEach(function (p, i) {
+            var start = now + i * stepSec;
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(p === 1 ? 660 : 330, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.exponentialRampToValueAtTime(0.22, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.20);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 0.22);
+          });
+          if (svgId) highlightMoras(svgId, pitches.length, Math.round(stepSec * 1000));
+        } catch (err) {
+          // AudioContext非対応でもエラーにしない
+        }
+      }
+
+      function updateModeBadge(badgeId, isReal) {
+        if (!badgeId) return;
+        var el = document.getElementById(badgeId);
+        if (!el) return;
+        el.className = "mode-badge " + (isReal ? "mode-real" : "mode-synth");
+        el.textContent = isReal ? "実音再生" : "ピッチ音";
+      }
+
+      function playWordAudio(wordId, pitches, svgId, badgeId) {
+        stopAllAudio();
+        var candidates = state.customUrls[wordId] ? [state.customUrls[wordId]] : ["audio/" + wordId + ".mp3"];
+        function tryNext(idx) {
+          if (idx >= candidates.length) {
+            updateModeBadge(badgeId, false);
+            playPitchTone(pitches, svgId);
+            return;
+          }
+          var audio = new Audio(candidates[idx]);
+          currentAudio = audio;
+          var done = false;
+          audio.addEventListener("canplay", function () {
+            if (done || currentAudio !== audio) return;
+            done = true;
+            updateModeBadge(badgeId, true);
+            audio.play().then(function () {
+              if (svgId) highlightMoras(svgId, pitches.length, 250);
+            }).catch(function () { tryNext(idx + 1); });
+          });
+          audio.addEventListener("error", function () {
+            if (done || currentAudio !== audio) return;
+            done = true;
+            tryNext(idx + 1);
+          });
+          audio.load();
+        }
+        tryNext(0);
+      }
+
+      /* =====================================================================
+         3. モーラ分割ヘルパー & SVG折れ線グラフ生成
+         ===================================================================== */
+      function splitMoras(text) {
+        var clean = String(text || "").replace(/\s+/g, "");
+        var smalls = "ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ";
+        var result = [];
+        for (var i = 0; i < clean.length; i++) {
+          var ch = clean.charAt(i);
+          if (result.length > 0 && smalls.indexOf(ch) !== -1) {
+            result[result.length - 1] += ch;
+          } else {
+            result.push(ch);
+          }
+        }
+        return result;
+      }
+
+      function buildPatternFromCore(len, coreIndex) {
+        var pat = [];
+        var pVal = 1;
+        if (len === 0) return { pattern: [], pVal: 1, typeLabel: "—" };
+        if (coreIndex === -1) {
+          // 平板型
+          for (var i = 0; i < len; i++) pat.push(i === 0 ? 0 : 1);
+          pVal = len === 1 ? 1 : 1;
+          return { pattern: pat, pVal: pVal, typeLabel: "平板型" };
+        }
+        var clamped = Math.max(0, Math.min(len - 1, coreIndex));
+        if (clamped === 0) {
+          // 頭高型
+          for (var j = 0; j < len; j++) pat.push(j === 0 ? 1 : 0);
+          return { pattern: pat, pVal: 0, typeLabel: "頭高型" };
+        }
+        // 中高型 or 尾高型
+        for (var k = 0; k < len; k++) {
+          if (k === 0) pat.push(0);
+          else if (k <= clamped) pat.push(1);
+          else pat.push(0);
+        }
+        var typeLbl = clamped === len - 1 ? "尾高型" : "中高型";
+        return { pattern: pat, pVal: 0, typeLabel: typeLbl };
+      }
+
+      var state = {
+        groupId: "hana",
+        showParticle: true,
+        customWord: "はしらない",
+        customCore: 2, // -1:平板, 0:頭高, 1〜:中高/尾高
+        customDictIndex: 0,
+        customParticle: true,
+        quizScore: 0,
+        quizTotal: 0,
+        currentQuiz: null,
+        answered: false,
+        customUrls: {}
+      };
+
+      function buildPitchSvg(svgId, moras, pattern, coreIndex, showParticle, particleVal) {
+        var labels = moras.slice();
+        var pitches = pattern.slice();
+        if (showParticle && labels.length > 0) {
+          labels.push("が");
+          pitches.push(particleVal);
+        }
+        if (labels.length === 0) return '<p style="color:#64748B;font-size:0.9rem;">ひらがなを入力してください</p>';
+
+        var stepX = 64;
+        var startX = 36;
+        var highY = 26;
+        var lowY = 68;
+        var width = startX * 2 + (labels.length - 1) * stepX;
+        var height = 114;
+
+        var pts = pitches.map(function (p, i) {
+          return (startX + i * stepX) + "," + (p === 1 ? highY : lowY);
+        }).join(" ");
+
+        var svg = [];
+        svg.push('<svg id="' + svgId + '" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '">');
+        svg.push('<line x1="12" y1="' + highY + '" x2="' + (width - 12) + '" y2="' + highY + '" stroke="#E2E8F0" stroke-dasharray="4,4"/>');
+        svg.push('<line x1="12" y1="' + lowY + '" x2="' + (width - 12) + '" y2="' + lowY + '" stroke="#E2E8F0" stroke-dasharray="4,4"/>');
+        svg.push('<polyline points="' + pts + '" fill="none" stroke="#2E75B6" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>');
+
+        labels.forEach(function (ch, i) {
+          var cx = startX + i * stepX;
+          var cy = pitches[i] === 1 ? highY : lowY;
+          var isHigh = pitches[i] === 1;
+          var isParticle = showParticle && i === labels.length - 1;
+          var isCore = i === coreIndex;
+          var fill = isHigh ? "#D9534F" : "#4A90D9";
+          var stroke = isCore ? "#1F4E78" : "#FFFFFF";
+          var strokeW = isCore ? "3.5" : "2.5";
+
+          svg.push('<g class="mora-node" id="' + svgId + '-m-' + i + '">');
+          svg.push('<circle cx="' + cx + '" cy="' + cy + '" r="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + strokeW + '"/>');
+          svg.push('<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">' + (isHigh ? "高" : "低") + '</text>');
+          svg.push('<text x="' + cx + '" y="' + (height - 12) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + (isParticle ? "#2E75B6" : "#1F4E78") + '">' + ch + '</text>');
+          svg.push('</g>');
+        });
+        svg.push('</svg>');
+        return svg.join("");
+      }
+
+      function formatDotsHtml(pattern, showParticle, particleVal) {
+        var html = pattern.map(function (p) {
+          return p === 1 ? '<span class="dot-high">●</span>' : '<span class="dot-low">○</span>';
+        }).join("");
+        if (showParticle) {
+          html += '（' + (particleVal === 1 ? '<span class="dot-high">●</span>' : '<span class="dot-low">○</span>') + '）';
+        }
+        return html;
+      }
+
+      /* =====================================================================
+         4. タブ1：ペア比較・図解
+         ===================================================================== */
+      function renderGroupButtons() {
+        var wrap = document.getElementById("groupButtons");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+        GROUPS.forEach(function (g) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip-btn" + (g.id === state.groupId ? " active" : "");
+          b.textContent = g.label;
+          b.addEventListener("click", function () {
+            stopAllAudio();
+            state.groupId = g.id;
+            renderGroupButtons();
+            renderCompareCards();
+          });
+          wrap.appendChild(b);
+        });
+      }
+
+      function renderCompareCards() {
+        var group = GROUPS.find(function (g) { return g.id === state.groupId; });
+        var hint = document.getElementById("groupHint");
+        var grid = document.getElementById("cardsGrid");
+        if (!group || !hint || !grid) return;
+
+        hint.innerHTML = "<strong>ポイント：</strong>" + group.hint;
+        grid.innerHTML = "";
+
+        group.words.forEach(function (w) {
+          var card = document.createElement("div");
+          card.className = "word-card";
+          var svgId = "cmp-svg-" + w.id;
+          var badgeId = "cmp-badge-" + w.id;
+          var moras = splitMoras(w.kana);
+          var pitches = state.showParticle ? w.pattern.concat([w.particle]) : w.pattern.slice();
+          var hasCustom = Boolean(state.customUrls[w.id]);
+          var ojadUrl = "https://www.gavo.t.u-tokyo.ac.jp/ojad/search/index/word:" + encodeURIComponent(w.kanji);
+
+          card.innerHTML =
+            '<div class="card-header">' +
+              '<div>' +
+                '<div class="word-title">' + w.kanji + (state.showParticle ? '<span class="particle">が</span>' : '') + '</div>' +
+                '<div class="word-kana">' + w.kana + (state.showParticle ? 'が' : '') + '</div>' +
+              '</div>' +
+              '<span class="type-badge ' + w.badge + '">' + w.type + '</span>' +
+            '</div>' +
+            '<div class="svg-box">' +
+              buildPitchSvg(svgId, moras, w.pattern, w.core, state.showParticle, w.particle) +
+              '<div class="pattern-label">' + formatDotsHtml(w.pattern, state.showParticle, w.particle) + '</div>' +
+            '</div>' +
+            '<div class="core-desc">' + w.desc + '</div>' +
+            '<div>' +
+              '<div class="audio-meta">' +
+                '<span id="' + badgeId + '" class="mode-badge ' + (hasCustom ? 'mode-real' : 'mode-synth') + '">' + (hasCustom ? '実音再生' : 'ピッチ音') + '</span>' +
+                '<span style="font-size:0.75rem;color:#64748B;">audio/' + w.id + '.mp3</span>' +
+              '</div>' +
+              '<div class="btn-row">' +
+                '<button type="button" class="btn btn-play" data-play="' + w.id + '">▶ 再生</button>' +
+                '<a href="' + ojadUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-ojad">🔗 OJADで聞く</a>' +
+              '</div>' +
+            '</div>';
+
+          var playBtn = card.querySelector("[data-play]");
+          if (playBtn) {
+            playBtn.addEventListener("click", function () {
+              playWordAudio(w.id, pitches, svgId, badgeId);
+            });
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      /* =====================================================================
+         5. タブ3：任意単語・ピッチ確認（内蔵辞書検索付き）
+         ===================================================================== */
+      function normalizeKana(text) {
+        return String(text || "").trim().replace(/\s+/g, "").replace(/[\u30a1-\u30f6]/g, function (ch) {
+          return String.fromCharCode(ch.charCodeAt(0) - 0x60);
+        });
+      }
+
+      function kernelToCoreIndex(kernel) {
+        return kernel === 0 ? -1 : kernel - 1;
+      }
+
+      function getTypeName(len, kernel) {
+        if (kernel === 0) return "平板型";
+        if (kernel === 1) return "頭高型";
+        if (kernel >= len) return "尾高型";
+        return "中高型";
+      }
+
+      function renderPresetButtons() {
+        var wrap = document.getElementById("presetButtons");
+        var input = document.getElementById("customWordInput");
+        if (!wrap || !input) return;
+        wrap.innerHTML = "";
+        PRESETS.forEach(function (item) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip-btn" + (normalizeKana(state.customWord) === item.word ? " active" : "");
+          b.textContent = item.word;
+          b.addEventListener("click", function () {
+            stopAllAudio();
+            input.value = item.word;
+            lookupCustomWord(item.word);
+          });
+          wrap.appendChild(b);
+        });
+      }
+
+      function renderDictResult() {
+        var box = document.getElementById("dictResultBox");
+        if (!box) return;
+        var key = normalizeKana(state.customWord);
+        var entries = ACCENT_DICT[key];
+        var moras = splitMoras(state.customWord);
+
+        if (!entries || entries.length === 0) {
+          var ojadUrl = "https://www.gavo.t.u-tokyo.ac.jp/ojad/search/index/word:" + encodeURIComponent(key || "はしらない");
+          box.innerHTML =
+            '<div class="dict-result dict-not-found">' +
+              '<div class="dict-title">ℹ️ 内蔵辞書に未登録の単語です</div>' +
+              '<div class="dict-note">このアプリ単体では任意入力語の正解アクセントを自動判定できません。正確な東京方言のアクセントは、下の『OJADで調べる』ボタン等の外部サイトで必ずご確認ください。確認後は手動で核の位置を選んでピッチ音を再現できます。</div>' +
+              '<div style="margin-top:10px;">' +
+                '<a href="' + ojadUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-ojad" style="flex:0 0 auto;">🔗 OJADで調べる</a>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        if (state.customDictIndex >= entries.length) state.customDictIndex = 0;
+        var active = entries[state.customDictIndex];
+        var typeName = getTypeName(moras.length, active.kernel);
+        var kernelText = active.kernel === 0 ? "核なし（0型）" : active.kernel + "拍目（" + active.kernel + "型）";
+
+        var html =
+          '<div class="dict-result dict-found">' +
+            '<div class="dict-title">✅ 正解のアクセント（内蔵辞書）</div>';
+
+        if (entries.length > 1) {
+          html += '<div class="dict-entry-buttons">';
+          entries.forEach(function (ent, idx) {
+            html += '<button type="button" class="dict-entry-btn' + (idx === state.customDictIndex ? ' active' : '') + '" data-dict-idx="' + idx + '">' +
+              ent.word + '（' + getTypeName(moras.length, ent.kernel) + '）</button>';
+          });
+          html += '</div>';
+        }
+
+        html +=
+            '<div style="font-size:0.95rem;font-weight:800;margin-top:4px;">' +
+              active.word + '（' + key + '） → ' + typeName + ' ／ ' + kernelText +
+            '</div>' +
+            '<div class="dict-note">' + active.note + '</div>' +
+          '</div>';
+
+        box.innerHTML = html;
+
+        box.querySelectorAll("[data-dict-idx]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(btn.getAttribute("data-dict-idx"));
+            state.customDictIndex = idx;
+            state.customCore = kernelToCoreIndex(entries[idx].kernel);
+            renderDictResult();
+            renderCustomView();
+          });
+        });
+      }
+
+      function lookupCustomWord(rawWord) {
+        state.customWord = String(rawWord || "").trim();
+        state.customDictIndex = 0;
+        var key = normalizeKana(state.customWord);
+        var entries = ACCENT_DICT[key];
+        if (entries && entries.length > 0) {
+          state.customCore = kernelToCoreIndex(entries[0].kernel);
+        }
+        renderPresetButtons();
+        renderDictResult();
+        renderCustomView();
+      }
+
+      function renderCustomView() {
+        var moras = splitMoras(state.customWord);
+        if (moras.length > 0 && state.customCore >= moras.length) {
+          state.customCore = moras.length - 1;
+        }
+        var res = buildPatternFromCore(moras.length, state.customCore);
+
+        // 核位置選択ボタン
+        var selWrap = document.getElementById("coreSelector");
+        if (selWrap) {
+          selWrap.innerHTML = "";
+          var btnFlat = document.createElement("button");
+          btnFlat.type = "button";
+          btnFlat.className = "core-btn" + (state.customCore === -1 ? " active" : "");
+          btnFlat.textContent = "平板型（核なし）";
+          btnFlat.addEventListener("click", function () {
+            state.customCore = -1;
+            renderCustomView();
+          });
+          selWrap.appendChild(btnFlat);
+
+          moras.forEach(function (m, idx) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "core-btn" + (state.customCore === idx ? " active" : "");
+            var kind = idx === 0 ? "頭高" : (idx === moras.length - 1 ? "尾高" : "中高");
+            b.textContent = (idx + 1) + "拍目「" + m + "」（" + kind + "）";
+            b.addEventListener("click", function () {
+              state.customCore = idx;
+              renderCustomView();
+            });
+            selWrap.appendChild(b);
+          });
+        }
+
+        // 型ラベル・SVG・OJADリンク更新
+        var pill = document.getElementById("customTypePill");
+        if (pill) pill.textContent = "型：" + res.typeLabel + "（" + moras.length + "モーラ）";
+
+        var box = document.getElementById("customSvgBox");
+        if (box) {
+          box.innerHTML =
+            buildPitchSvg("custom-svg", moras, res.pattern, state.customCore, state.customParticle, res.pVal) +
+            '<div class="pattern-label">' + formatDotsHtml(res.pattern, state.customParticle, res.pVal) + '</div>';
+        }
+
+        var ojad = document.getElementById("customOjadLink");
+        if (ojad) {
+          var qWord = state.customWord.trim() || "はしらない";
+          ojad.href = "https://www.gavo.t.u-tokyo.ac.jp/ojad/search/index/word:" + encodeURIComponent(qWord);
+        }
+      }
+
+      /* =====================================================================
+         6. タブ4：クイズ＆音声設定
+         ===================================================================== */
+      function updateScoreUI() {
+        var s = document.getElementById("quizScore");
+        var t = document.getElementById("quizTotal");
+        if (s) s.textContent = String(state.quizScore);
+        if (t) t.textContent = String(state.quizTotal);
+      }
+
+      function loadQuiz() {
+        stopAllAudio();
+        state.answered = false;
+        var q = QUIZZES[Math.floor(Math.random() * QUIZZES.length)];
+        state.currentQuiz = q;
+
+        document.getElementById("quizProgress").textContent = "問題 " + (state.quizTotal + 1);
+        document.getElementById("quizQuestion").textContent = q.q;
+        document.getElementById("quizFeedback").classList.remove("show");
+        document.getElementById("nextQuizBtn").style.display = "none";
+
+        var audioWrap = document.getElementById("quizAudioWrap");
+        audioWrap.innerHTML = '<button type="button" class="btn btn-ojad" id="quizPlayBtn" style="flex:0 0 auto;">▶ 対象語のピッチ音を聞く</button>';
+        document.getElementById("quizPlayBtn").addEventListener("click", function () {
+          var tw = q.targetWord;
+          playPitchTone(tw.particle ? tw.pattern.concat([tw.pVal]) : tw.pattern.slice(), null);
+        });
+
+        var opts = document.getElementById("quizOptions");
+        opts.innerHTML = "";
+        q.options.forEach(function (label, idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt-btn";
+          b.textContent = (idx + 1) + ". " + label;
+          b.addEventListener("click", function () {
+            if (state.answered) return;
+            state.answered = true;
+            state.quizTotal += 1;
+            var all = opts.querySelectorAll(".opt-btn");
+            all.forEach(function (el) { el.disabled = true; });
+
+            var ok = idx === q.answer;
+            if (ok) {
+              state.quizScore += 1;
+              b.classList.add("correct");
+            } else {
+              b.classList.add("wrong");
+              if (all[q.answer]) all[q.answer].classList.add("correct");
+            }
+            updateScoreUI();
+
+            var title = document.getElementById("fbTitle");
+            title.textContent = ok ? "⭕ 正解！" : "❌ 不正解";
+            title.style.color = ok ? "#065F46" : "#D9534F";
+            var tw = q.targetWord;
+            document.getElementById("fbSvg").innerHTML =
+              '<div class="svg-box">' + buildPitchSvg("quiz-fb-svg", tw.moras, tw.pattern, tw.core, tw.particle, tw.pVal) + '</div>';
+            document.getElementById("fbText").textContent = q.explain;
+            document.getElementById("quizFeedback").classList.add("show");
+            document.getElementById("nextQuizBtn").style.display = "block";
+          });
+          opts.appendChild(b);
+        });
+      }
+
+      function renderAudioTable() {
+        var tbody = document.getElementById("audioTableBody");
+        if (!tbody) return;
+        tbody.innerHTML = "";
+        GROUPS.forEach(function (g) {
+          g.words.forEach(function (w) {
+            var tr = document.createElement("tr");
+            var hasCustom = Boolean(state.customUrls[w.id]);
+            tr.innerHTML =
+              '<td><strong>' + w.kanji + '</strong>（' + w.kana + '）</td>' +
+              '<td><span class="type-badge ' + w.badge + '">' + w.type + '</span></td>' +
+              '<td><span class="code-name">' + w.id + '.mp3</span></td>' +
+              '<td><span class="mode-badge ' + (hasCustom ? 'mode-real' : 'mode-synth') + '">' + (hasCustom ? '添付済' : '未設定') + '</span></td>' +
+              '<td>' +
+                '<div style="display:flex;gap:6px;align-items:center;">' +
+                  '<label class="upload-label">音声を選択<input type="file" accept="audio/*" class="upload-input"></label>' +
+                  '<button type="button" class="btn-mini-play">▶ テスト</button>' +
+                '</div>' +
+              '</td>';
+
+            var fi = tr.querySelector(".upload-input");
+            fi.addEventListener("change", function () {
+              var f = fi.files && fi.files[0];
+              if (!f) return;
+              if (state.customUrls[w.id]) URL.revokeObjectURL(state.customUrls[w.id]);
+              state.customUrls[w.id] = URL.createObjectURL(f);
+              renderAudioTable();
+              renderCompareCards();
+            });
+            tr.querySelector(".btn-mini-play").addEventListener("click", function () {
+              playWordAudio(w.id, w.pattern.concat([w.particle]), null, null);
+            });
+            tbody.appendChild(tr);
+          });
+        });
+      }
+
+      /* =====================================================================
+         7. イベント登録・初期描画
+         ===================================================================== */
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          stopAllAudio();
+          var target = btn.getAttribute("data-tab");
+          tabBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          document.querySelectorAll(".tab-panel").forEach(function (p) {
+            p.classList.toggle("active", p.id === "panel-" + target);
+          });
+        });
+      });
+
+      document.getElementById("particleToggle").addEventListener("change", function (e) {
+        stopAllAudio();
+        state.showParticle = e.target.checked;
+        renderCompareCards();
+      });
+
+      document.getElementById("customWordInput").addEventListener("input", function (e) {
+        state.customWord = e.target.value;
+        renderPresetButtons();
+        renderDictResult();
+        renderCustomView();
+      });
+
+      document.getElementById("customWordInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          lookupCustomWord(e.target.value);
+        }
+      });
+
+      document.getElementById("customLookupBtn").addEventListener("click", function () {
+        var val = document.getElementById("customWordInput").value;
+        lookupCustomWord(val);
+      });
+
+      document.getElementById("customParticleToggle").addEventListener("change", function (e) {
+        state.customParticle = e.target.checked;
+        renderCustomView();
+      });
+
+      document.getElementById("customPlayBtn").addEventListener("click", function () {
+        var moras = splitMoras(state.customWord);
+        if (moras.length === 0) return;
+        var res = buildPatternFromCore(moras.length, state.customCore);
+        var p = state.customParticle ? res.pattern.concat([res.pVal]) : res.pattern.slice();
+        playPitchTone(p, "custom-svg");
+      });
+
+      document.querySelectorAll(".accordion-trigger").forEach(function (trig) {
+        trig.addEventListener("click", function () {
+          trig.parentElement.classList.toggle("open");
+        });
+      });
+
+      document.getElementById("nextQuizBtn").addEventListener("click", loadQuiz);
+      document.getElementById("quizResetBtn").addEventListener("click", function () {
+        state.quizScore = 0;
+        state.quizTotal = 0;
+        updateScoreUI();
+        loadQuiz();
+      });
+
+      renderGroupButtons();
+      renderCompareCards();
+      lookupCustomWord(state.customWord);
+      renderAudioTable();
+      updateScoreUI();
+      loadQuiz();
+    });
+  </script>
+</body>
+</html>
